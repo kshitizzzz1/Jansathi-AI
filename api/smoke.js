@@ -1,0 +1,1 @@
+const ask=require("./ask");module.exports=async(req,res)=>{res.setHeader("Cache-Control","no-store");if(req.method!=="GET")return res.status(405).end();req.method="POST";req.body={problem:"Give one short sentence explaining how to report a failed UPI payment.",department:"Banking"};return ask(req,res)};
