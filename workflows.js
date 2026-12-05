@@ -1,0 +1,28 @@
+const workflows={
+"Banking":["Failed UPI","Incorrect deduction","ATM dispute","Account complaint"],
+"Consumer complaints":["Refund","Damaged product","Warranty","Misleading advertisement"],
+"Cyber fraud":["Phishing","Fake job","Suspicious message","Financial fraud"],
+"Healthcare":["Appointment","Report explanation","Hospital billing","Second opinion"],
+"Insurance":["Rejected claim","Delayed settlement","Policy explanation","Missing documents"],
+"Employment":["Job discovery","Resume","Recruiter follow-up","Interview"],
+"Government":["Certificate","Scheme","Grievance","Application tracking"],
+"Legal":["Rental dispute","Draft document","Consumer rights","Legal referral"],
+"Education":["Tutoring","Admission","Scholarship","Exam"],
+"Travel":["Train","Flight","Hotel","Cancellation"],
+"Small business":["Invoice","Inventory","Order","Payment recovery"],
+"Agriculture":["Crop","Weather","Market price","Scheme"],
+"Real estate":["Property search","Rental agreement","Deposit","Listing verification"],
+"Elderly care":["Medicine reminder","Check-in","Appointment","Family alert"],
+"Home services":["Electrician","Plumber","Appliance repair","Complaint"],
+"Telecom":["Network","Bill","Recharge","Broadband"],
+"Utilities":["Billing","Outage","Connection","Complaint"],
+"Taxation":["Filing","Documents","GST","Notice"],
+"Personal finance":["Expenses","Budget","EMI","Debt"],
+"Automobile":["Service","Insurance documents","Repair estimate","Roadside help"],
+"Accessibility":["Voice navigation","Read aloud","Document reading","Translation"],
+"Family":["Calendar","Expenses","Reminder","Documents"],
+"Digital assistance":["Email","PDF","Form","Account troubleshooting"],
+"Emergency":["Emergency contact","Location sharing","Urgent guidance","Family notification"],
+"Civic services":["Roads","Garbage","Streetlights","Municipal request"]};
+function plan(department,problem){const options=workflows[department];if(!options)throw Error("Unknown department");const urgent=/financial fraud|stolen money|unauthorized transfer|phishing/i.test(problem);const emergency=department==="Emergency";return {department,options,priority:emergency||urgent?"urgent":"normal",steps:emergency?["Call 112 if immediate danger. Do not wait for this app."]:urgent?["Contact your bank immediately if funds are at risk.","Call 1930 for financial cyber fraud and use cybercrime.gov.in."]:["Choose the matching workflow.","Collect non-sensitive evidence and relevant dates.","Prepare a request for the responsible provider.","Review before submitting through an authorized channel."],execution:"manual_review_required"}}
+if(typeof module!=="undefined")module.exports={workflows,plan};
