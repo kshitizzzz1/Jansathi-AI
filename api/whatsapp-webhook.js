@@ -1,0 +1,12 @@
+const crypto=require("node:crypto");
+exports.config={api:{bodyParser:false}};
+function equal(a,b){const x=Buffer.from(String(a||"")),y=Buffer.from(String(b||""));return x.length===y.length&&crypto.timingSafeEqual(x,y)}
+module.exports=async function(req,res){
+res.setHeader("Cache-Control","no-store");
+const secret=process.env.META_APP_SECRET,verify=process.env.WHATSAPP_VERIFY_TOKEN;
+if(req.method==="GET"){if(!verify)return res.status(503).json({error:"Verification not configured"});if(req.query["hub.mode"]==="subscribe"&&equal(req.query["hub.verify_token"],verify))return res.status(200).send(String(req.query["hub.challenge"]||""));return res.status(403).end()}
+if(req.method!=="POST")return res.status(405).end();
+if(!secret)return res.status(503).end();
+try{let size=0;const chunks=[];for await(const c of req){const b=Buffer.from(c);size+=b.length;if(size>262144)return res.status(413).end();chunks.push(b)}const raw=Buffer.concat(chunks);const sig="sha256="+crypto.createHmac("sha256",secret).update(raw).digest("hex");if(!equal(req.headers["x-hub-signature-256"],sig))return res.status(403).end();const data=JSON.parse(raw.toString("utf8"));if(data.object!=="whatsapp_business_account")return res.status(400).end();let count=0;for(const e of data.entry||[]){if(String(e.id)!=="1479830680782727")continue;for(const c of e.changes||[]){if(c.field!=="messages")continue;count+=(c.value?.messages||[]).length}}console.info("Verified WhatsApp webhook", {messageCount:count});return res.status(200).json({received:true})}catch{return res.status(400).end()}
+};
+module.exports.config={api:{bodyParser:false}};
