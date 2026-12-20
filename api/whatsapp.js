@@ -3,7 +3,7 @@ module.exports=async(req,res)=>{
  res.setHeader("Cache-Control","no-store");
  if(req.method!=="GET")return res.status(405).json({error:"GET only"});
  const e=process.env,token=e.WHATSAPP_ACCESS_TOKEN,phone=e.WHATSAPP_TEST_PHONE_ID;
- const configurationReady=e.WHATSAPP_TEST_SEND_ENABLED==="true"&&phone==="1508878592301337"&&/^\d{8,15}$/.test(e.WHATSAPP_TEST_RECIPIENT||"")&&Boolean(e.META_APP_SECRET&&e.WHATSAPP_DEDUP_SECRET&&e.WHATSAPP_VERIFY_TOKEN&&e.SUPABASE_URL&&e.SUPABASE_PUBLISHABLE_KEY&&token);
+ const configurationReady=e.WHATSAPP_TEST_SEND_ENABLED==="true"&&phone==="1508878592301337"&&/^\d{8,15}$/.test(e.WHATSAPP_TEST_RECIPIENT||"")&&Boolean(e.META_APP_SECRET&&e.WHATSAPP_DEDUP_SECRET&&e.WHATSAPP_VERIFY_TOKEN&&e.SUPABASE_URL&&e.SUPABASE_PUBLISHABLE_KEY&&token&&typeof e.JANSATHI_RPC_SECRET==="string"&&e.JANSATHI_RPC_SECRET.length>=32);
  const base={connected:false,phoneAvailable:false,expectedPhonePresent:null,expectedAppSubscribed:null,subscriptionStatus:null,subscriptionCount:null,subscriptionIdReadable:null,configurationReady,outboundVerified:false};
  if(!token)return res.status(503).json({...base,blocker:"TOKEN_MISSING"});
  try{
